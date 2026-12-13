@@ -22,7 +22,7 @@
   Object.keys(cart).forEach(function (id) { if (!C.products.some(function (p) { return p.id === id; })) delete cart[id]; });
 
   /* ---------- general links ---------- */
-  $$(".js-wa-general").forEach(function (a) { a.href = C.whatsappLink || waLink("Hello Alpha Calcs 👋 I'd like to ask about your calculators."); });
+  $$(".js-wa-general").forEach(function (a) { a.href = C.whatsappLink || waLink("Hello Alpha Calcs, I'd like to ask about your calculators."); });
   $$(".js-ig").forEach(function (a) { a.href = igLink; });
 
   /* ---------- reviews + gallery ---------- */
@@ -43,7 +43,7 @@
       '<img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="lazy"></button>';
   }).join('');
   var amb = $(".js-amb");
-  if (amb) amb.href = waLink("Hello Alpha Calcs 👋 I'd like to apply for the Student Ambassador Program.");
+  if (amb) amb.href = waLink("Hello Alpha Calcs, I'd like to apply for the Student Ambassador Program.");
 
   /* ---------- promo state ---------- */
   function applyPromoState() {
@@ -64,7 +64,7 @@
     grid.innerHTML = C.products.map(function (p) {
       var on = promoActive() && p.promoPrice;
       var save = on ? p.price - p.promoPrice : 0;
-      var quick = "Hello Alpha Calcs 👋 I'd like to order 1 × " + p.name + " at " + naira(priceOf(p)) + ".";
+      var quick = "Hello Alpha Calcs, I'd like to order 1 × " + p.name + " at " + naira(priceOf(p)) + ".";
       return '' +
         '<article class="card reveal' + (p.inStock ? '' : ' card--out') + '" data-id="' + p.id + '">' +
           '<div class="card__badges">' + (p.tag ? '<span class="card__tag">' + p.tag + '</span>' : '<span></span>') +
@@ -203,18 +203,19 @@
 
   function buildMessage() {
     var t = totals(), f = form.elements, lines = [];
-    lines.push("Hello Alpha Calcs 👋 I'd like to place an order:");
+    lines.push("Hello Alpha Calcs, I'd like to place an order.");
     lines.push("");
-    lines.push("🧮 *ORDER*");
+    lines.push("*Order*");
     t.items.forEach(function (i) { lines.push("• " + i.p.name + " × " + i.q + " = " + naira(i.line)); });
     lines.push("");
-    lines.push("💰 *Total: " + naira(t.total) + "*" + (t.saved ? " (I saved " + naira(t.saved) + " with the promo!)" : ""));
+    lines.push("*Total: " + naira(t.total) + "*" + (t.saved ? " (promo savings: " + naira(t.saved) + ")" : ""));
     lines.push("");
-    lines.push("👤 Name: " + f.name.value.trim());
-    lines.push("📞 Phone: " + f.phone.value.trim());
-    lines.push("🚚 Delivery: " + f.delivery.value);
-    if (!$(".js-address").hidden) lines.push("📍 Location: " + f.address.value.trim());
-    if (f.note.value.trim()) lines.push("📝 Note: " + f.note.value.trim());
+    lines.push("*Details*");
+    lines.push("Name: " + f.name.value.trim());
+    lines.push("Phone: " + f.phone.value.trim());
+    lines.push("Delivery: " + f.delivery.value);
+    if (!$(".js-address").hidden) lines.push("Location: " + f.address.value.trim());
+    if (f.note.value.trim()) lines.push("Note: " + f.note.value.trim());
     return lines.join("\n");
   }
   window.__alphaBuildMessage = buildMessage; // handy for testing

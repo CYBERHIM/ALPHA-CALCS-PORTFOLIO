@@ -36,7 +36,7 @@ window.ALPHA = {
     { name: "Kazeem A.", when: "6 months ago", text: "The best and most affordable place to get your school stationery" },
     { name: "Zion A.", when: "6 months ago", text: "Reliable, trusted and always looking out for the customers" },
     { name: "Oyerinde A.", when: "6 months ago", text: "Awesome, best place to get your stuff" },
-    { name: "Quadri G.", when: "6 months ago", text: "Best place to get your stationeries 💯" }
+    { name: "Quadri G.", when: "6 months ago", text: "Best place to get your stationeries" }
   ],
 
   // ---- Gallery (photos in assets/gallery/) ---------------------------------
