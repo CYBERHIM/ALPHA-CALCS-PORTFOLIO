@@ -45,7 +45,10 @@ window.ALPHA = {
     { src: "assets/gallery/classwiz-in-class.webp", alt: "Casio ClassWiz with an Alpha Calcs case solving matrices in class" },
     { src: "assets/gallery/student-library.webp", alt: "Student studying with an Alpha Calcs calculator" },
     { src: "assets/gallery/fx991es-plus-2nd-case.webp", alt: "Casio fx-991ES PLUS 2nd Edition with Alpha Calcs branded case" },
-    { src: "assets/gallery/boxes-and-case.webp", alt: "Boxed Casio ClassWiz and fx-991ES PLUS with Alpha Calcs labels" }
+    { src: "assets/gallery/boxes-and-case.webp", alt: "Boxed Casio ClassWiz and fx-991ES PLUS with Alpha Calcs labels" },
+    { src: "assets/warranty-black.webp", alt: "Black calculator case with Alpha Calcs warranty card" },
+    { src: "assets/warranty-white.webp", alt: "White calculator case with Alpha Calcs warranty card" },
+    { src: "assets/flier.webp", alt: "Alpha Calcs Pre-Order Sales flier", top: true }
   ],
 
   // ---- Products ---------------------------------------------------------

@@ -40,7 +40,7 @@
   var gl = $(".js-gallery");
   if (gl) gl.innerHTML = (C.gallery || []).map(function (g, i) {
     return '<button class="gallery__item reveal js-lightbox g' + i + '" data-src="' + esc(g.src) + '" data-alt="' + esc(g.alt) + '" aria-label="View photo: ' + esc(g.alt) + '">' +
-      '<img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="lazy"></button>';
+      '<img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="lazy"' + (g.top ? ' style="object-position:top"' : '') + '></button>';
   }).join('');
   var amb = $(".js-amb");
   if (amb) amb.href = waLink("Hello Alpha Calcs, I'd like to apply for the Student Ambassador Program.");
