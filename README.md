@@ -36,4 +36,4 @@ To upload a new photo, open the `assets/calculators` folder on GitHub, then choo
 ## Turn on free hosting (one time only)
 
 Repository → **Settings → Pages** → under "Branch" choose **main** and **/ (root)** → **Save**.
-Your site will be live at `https://cyberhim.github.io/ALPHA-CALCS-PORTFOLIO/` within a few minutes.
+Your live site: https://alpha-calcs.netlify.app (hosted free on Netlify, which updates automatically when you change files here).
