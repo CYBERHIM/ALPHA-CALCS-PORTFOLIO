@@ -33,7 +33,7 @@ To run a new promo, set a new `promoEnd` date and new `promoPrice` values.
 
 To upload a new photo, open the `assets/calculators` folder on GitHub, then choose **Add file → Upload files**.
 
-## Turn on free hosting (one time only)
+## Where the site is hosted
 
-Repository → **Settings → Pages** → under "Branch" choose **main** and **/ (root)** → **Save**.
-Your live site: https://alpha-calcs.netlify.app (hosted free on Netlify, which updates automatically when you change files here).
+Live site: **https://alpha-calcs.netlify.app**, hosted free on Netlify.
+Netlify watches this repository: any change you commit here goes live automatically in about a minute.
