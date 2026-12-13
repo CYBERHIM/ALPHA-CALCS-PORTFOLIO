@@ -1,0 +1,4 @@
+.DS_Store
+*.log
+# never commit the unblurred certificate
+cac-original*
