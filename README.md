@@ -13,7 +13,7 @@ Open **`js/data.js`**. Everything you'll ever need to change is in that one file
 | Number shown on the page | `whatsappDisplay` |
 | Instagram | `instagram: "alpha_calcs"` |
 | Promo end date | `promoEnd: "2026-12-31T23:59:59+01:00"` |
-| A price | `price` (normal price) and `promoPrice` (promo price) on each product |
+| A price | `price` (normal price after the promo), `promoPrice` (promo price) and `wasPrice` (crossed-out price during the promo) |
 
 When the promo end date passes, the site **automatically** switches to normal prices and hides the countdown.
 To run a new promo, set a new `promoEnd` date and new `promoPrice` values.

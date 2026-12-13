@@ -11,6 +11,7 @@
   var END = new Date(C.promoEnd).getTime();
   var promoActive = function () { return Date.now() < END; };
   var priceOf = function (p) { return promoActive() && p.promoPrice ? p.promoPrice : p.price; };
+  var wasOf = function (p) { return promoActive() && p.promoPrice ? (p.wasPrice || p.price) : p.price; };
 
   /* ---------- storage (safe) ---------- */
   var store = {
@@ -63,7 +64,7 @@
     var grid = $(".js-products");
     grid.innerHTML = C.products.map(function (p) {
       var on = promoActive() && p.promoPrice;
-      var save = on ? p.price - p.promoPrice : 0;
+      var save = on ? wasOf(p) - p.promoPrice : 0;
       var quick = "Hello Alpha Calcs, I'd like to order 1 × " + p.name + " at " + naira(priceOf(p)) + ".";
       return '' +
         '<article class="card reveal' + (p.inStock ? '' : ' card--out') + '" data-id="' + p.id + '">' +
@@ -73,7 +74,7 @@
           '<h3>' + p.name + '</h3>' +
           '<ul>' + p.features.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
           '<div class="price"><span class="price__now">' + naira(priceOf(p)) + '</span>' +
-            (on ? '<span class="price__old">' + naira(p.price) + '</span>' : '') + '</div>' +
+            (on ? '<span class="price__old">' + naira(wasOf(p)) + '</span>' : '') + '</div>' +
           (p.inStock ?
             '<div class="card__actions">' +
               '<div class="qty" role="group" aria-label="Quantity for ' + p.name + '">' +
@@ -100,14 +101,14 @@
     var list = $(".js-promo-list");
     if (list) list.innerHTML = C.products.map(function (p) {
       var on = promoActive() && p.promoPrice;
-      return '<li><span>' + p.short + '</span><span>' + (on ? '<s>' + naira(p.price) + '</s>' : '') + '<b>' + naira(priceOf(p)) + '</b></span></li>';
+      return '<li><span>' + p.short + '</span><span>' + (on ? '<s>' + naira(wasOf(p)) + '</s>' : '') + '<b>' + naira(priceOf(p)) + '</b></span></li>';
     }).join('');
   }
 
   /* ---------- totals ---------- */
   function totals() {
     var items = C.products.filter(function (p) { return cart[p.id]; }).map(function (p) {
-      return { p: p, q: cart[p.id], line: priceOf(p) * cart[p.id], saved: (p.price - priceOf(p)) * cart[p.id] };
+      return { p: p, q: cart[p.id], line: priceOf(p) * cart[p.id], saved: (wasOf(p) - priceOf(p)) * cart[p.id] };
     });
     return {
       items: items,

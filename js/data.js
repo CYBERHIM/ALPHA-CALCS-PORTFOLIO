@@ -57,15 +57,18 @@ window.ALPHA = {
   // ---- Products ---------------------------------------------------------
   // To add a calculator: copy one block { ... }, give it a new id,
   // put its photo in assets/calculators/ and update the details.
-  // promoPrice: set to null if the product is not on promo.
+  // price:      normal price, used when there is no promo (after promoEnd).
+  // promoPrice: price during the promo. Set to null if not on promo.
+  // wasPrice:   crossed-out "old" price shown during the promo (from the flier).
   products: [
     {
       id: "fx991es-plus",
       name: "Casio fx-991ES PLUS",
       short: "fx-991ES PLUS",
       image: "assets/calculators/fx991es-plus.webp",
-      price: 9500,
+      price: 7500,
       promoPrice: 7500,
+      wasPrice: 9500,
       tag: "Best value",
       features: [
         "417 functions",
@@ -80,8 +83,9 @@ window.ALPHA = {
       name: "Casio fx-991ES PLUS (2nd Edition)",
       short: "fx-991ES PLUS 2nd Ed.",
       image: "assets/calculators/fx991es-plus-2nd.webp",
-      price: 10000,
+      price: 8000,
       promoPrice: 7500,
+      wasPrice: 10000,
       tag: "New edition",
       features: [
         "417 functions",
@@ -96,8 +100,9 @@ window.ALPHA = {
       name: "Casio fx-991EX ClassWiz",
       short: "fx-991EX ClassWiz",
       image: "assets/calculators/fx991ex-classwiz.webp",
-      price: 13500,
+      price: 11000,
       promoPrice: 10500,
+      wasPrice: 13500,
       tag: "Best for engineering",
       features: [
         "552 functions",
