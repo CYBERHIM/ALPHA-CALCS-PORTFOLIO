@@ -43,7 +43,7 @@
       '<img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="lazy"' + (g.top ? ' style="object-position:top"' : '') + '></button>';
   }).join('');
   var amb = $(".js-amb");
-  if (amb) amb.href = waLink("Hello Alpha Calcs, I'd like to apply for the Student Ambassador Program.");
+  if (amb) amb.href = C.ambassadorForm || waLink("Hello Alpha Calcs, I'd like to apply for the Student Ambassador Program.");
 
   /* ---------- promo state ---------- */
   function applyPromoState() {

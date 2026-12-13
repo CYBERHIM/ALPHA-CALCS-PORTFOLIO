@@ -24,6 +24,9 @@ window.ALPHA = {
   promoEnd: "2026-12-31T23:59:59+01:00",
   promoName: "Pre-Order Sales",
 
+  // ---- Student Ambassador Program application form ----------------------
+  ambassadorForm: "https://forms.gle/KmDiq2wuujTv9B7DA",
+
   // ---- Google reviews ---------------------------------------------------
   // Copied from your Google Business Profile. Add new ones the same way.
   googleRating: 4.9,
