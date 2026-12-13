@@ -25,6 +25,26 @@
   $$(".js-wa-general").forEach(function (a) { a.href = C.whatsappLink || waLink("Hello Alpha Calcs 👋 I'd like to ask about your calculators."); });
   $$(".js-ig").forEach(function (a) { a.href = igLink; });
 
+  /* ---------- reviews + gallery ---------- */
+  var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  $$(".js-g-link").forEach(function (a) { a.href = C.googleReviewsLink; });
+  $$(".js-g-score").forEach(function (e) { e.textContent = C.googleRating; });
+  $$(".js-g-count").forEach(function (e) { e.textContent = C.googleReviewCount; });
+  var rv = $(".js-reviews");
+  if (rv) rv.innerHTML = (C.reviews || []).map(function (r) {
+    return '<figure class="review reveal"><div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div>' +
+      '<blockquote>' + esc(r.text) + '</blockquote>' +
+      '<figcaption><span class="review__avatar" aria-hidden="true">' + esc(r.name.charAt(0)) + '</span>' +
+      '<span><b>' + esc(r.name) + '</b><small>Google review · ' + esc(r.when) + '</small></span></figcaption></figure>';
+  }).join('');
+  var gl = $(".js-gallery");
+  if (gl) gl.innerHTML = (C.gallery || []).map(function (g, i) {
+    return '<button class="gallery__item reveal js-lightbox g' + i + '" data-src="' + esc(g.src) + '" data-alt="' + esc(g.alt) + '" aria-label="View photo: ' + esc(g.alt) + '">' +
+      '<img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="lazy"></button>';
+  }).join('');
+  var amb = $(".js-amb");
+  if (amb) amb.href = waLink("Hello Alpha Calcs 👋 I'd like to apply for the Student Ambassador Program.");
+
   /* ---------- promo state ---------- */
   function applyPromoState() {
     var on = promoActive();

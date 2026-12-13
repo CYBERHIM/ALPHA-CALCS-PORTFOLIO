@@ -24,6 +24,30 @@ window.ALPHA = {
   promoEnd: "2026-12-31T23:59:59+01:00",
   promoName: "Pre-Order Sales",
 
+  // ---- Google reviews ---------------------------------------------------
+  // Copied from your Google Business Profile. Add new ones the same way.
+  googleRating: 4.9,
+  googleReviewCount: 15,
+  googleReviewsLink: "https://maps.google.com/?cid=1080508222839901071",
+  reviews: [
+    { name: "Oluwakanyinsola O.", when: "6 months ago", text: "Finding an authentic scientific calculator at a student-friendly price isn't easy, but Alpha Calcs delivered. Reliable, trustworthy, and professional. Would definitely buy again" },
+    { name: "Anuoluwapo S.", when: "4 months ago", text: "Fair prices, smooth and swift delivery. Good customer service" },
+    { name: "Shotubo I.", when: "6 months ago", text: "It's really reliable and the battery is really good" },
+    { name: "Kazeem A.", when: "6 months ago", text: "The best and most affordable place to get your school stationery" },
+    { name: "Zion A.", when: "6 months ago", text: "Reliable, trusted and always looking out for the customers" },
+    { name: "Oyerinde A.", when: "6 months ago", text: "Awesome, best place to get your stuff" },
+    { name: "Quadri G.", when: "6 months ago", text: "Best place to get your stationeries 💯" }
+  ],
+
+  // ---- Gallery (photos in assets/gallery/) ---------------------------------
+  gallery: [
+    { src: "assets/gallery/student-campus.webp", alt: "UNILAG student using an Alpha Calcs calculator on campus" },
+    { src: "assets/gallery/classwiz-in-class.webp", alt: "Casio ClassWiz with an Alpha Calcs case solving matrices in class" },
+    { src: "assets/gallery/student-library.webp", alt: "Student studying with an Alpha Calcs calculator" },
+    { src: "assets/gallery/fx991es-plus-2nd-case.webp", alt: "Casio fx-991ES PLUS 2nd Edition with Alpha Calcs branded case" },
+    { src: "assets/gallery/boxes-and-case.webp", alt: "Boxed Casio ClassWiz and fx-991ES PLUS with Alpha Calcs labels" }
+  ],
+
   // ---- Products ---------------------------------------------------------
   // To add a calculator: copy one block { ... }, give it a new id,
   // put its photo in assets/calculators/ and update the details.
