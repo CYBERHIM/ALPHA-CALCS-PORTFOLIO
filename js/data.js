@@ -101,7 +101,7 @@ window.ALPHA = {
       short: "fx-991EX ClassWiz",
       image: "assets/calculators/fx991ex-classwiz.webp",
       price: 11000,
-      promoPrice: 10500,
+      promoPrice: 11000,
       wasPrice: 13500,
       tag: "Best for engineering",
       features: [
